@@ -162,7 +162,7 @@
           <input type="text" id="chat-input" placeholder="Stelle hier deine Frage an Essam...">
           <button id="sendChatBtn" type="button" title="Senden"><i class="fas fa-paper-plane"></i></button>
         </div>
-        <audio src="{{ url_for('static', filename='soundscape.mp3') }}" autoplay loop class="hidden-audio"></audio>
+        <audio data-src="{{ url_for('static', filename='soundscape.mp3') }}" loop class="hidden-audio" id="soundscape"></audio>
       </section>
     </main>
   </div>

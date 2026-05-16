@@ -7,6 +7,7 @@ socket.emit('schueler_join', { token: studentToken });
 let chatStatus = state.chatStatus || 'locked';
 let chatEnded = Boolean(state.chatEnded);
 let tippAnimation = null;
+let soundscapeStarted = false;
 
 const $ = (sel) => document.querySelector(sel);
 const $$ = (sel) => Array.from(document.querySelectorAll(sel));
@@ -15,8 +16,30 @@ function setActiveTab(name) {
   $$('.tab-btn').forEach((btn) => btn.classList.toggle('active', btn.dataset.tab === name));
   $$('.tab-panel').forEach((panel) => panel.classList.toggle('active', panel.id === `tab-${name}`));
   if (name === 'chat') {
+    startSoundscape();
     refreshChatStatus();
+  } else {
+    pauseSoundscape();
   }
+}
+
+function startSoundscape() {
+  const audio = $('#soundscape');
+  if (!audio) return;
+  if (!audio.src) {
+    audio.src = audio.dataset.src;
+  }
+  audio.volume = 0.45;
+  soundscapeStarted = true;
+  audio.play().catch(() => {
+    soundscapeStarted = false;
+  });
+}
+
+function pauseSoundscape() {
+  const audio = $('#soundscape');
+  if (!audio || !soundscapeStarted) return;
+  audio.pause();
 }
 
 $$('.tab-btn').forEach((btn) => {
