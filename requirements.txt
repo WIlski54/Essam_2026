@@ -1,5 +1,6 @@
-flask
-flask-cors
-google-generativeai
-python-dotenv
-gunicorn
+flask==3.0.3
+flask-socketio==5.3.6
+simple-websocket==1.0.0
+google-generativeai==0.8.3
+python-dotenv==1.0.1
+gunicorn==22.0.0

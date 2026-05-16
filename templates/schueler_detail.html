@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ student.pseudonym }} - Essam Detail</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}">
+</head>
+<body class="teacher-page">
+  <header class="teacher-header">
+    <div>
+      <h1>{{ student.pseudonym }}</h1>
+      <p>{{ student.klasse }} · Pflichtfragen: <span id="detailProgress">{{ student.required_done }}/{{ required_count }}</span> · Chat: <span id="detailStatus">{{ student.chat_status }}</span></p>
+    </div>
+    <nav>
+      <a href="{{ url_for('dashboard') }}">Dashboard</a>
+      <a href="{{ url_for('lehrer_logout') }}">Logout</a>
+    </nav>
+  </header>
+
+  <main class="detail-grid">
+    <section class="detail-card">
+      <h2>Chatfreigabe</h2>
+      <div id="requestBox">
+        {% if student.requests %}
+          <p class="prewrap">{{ student.requests[0].reason }}</p>
+          <span class="status-pill {{ student.requests[0].status }}">{{ student.requests[0].status }}</span>
+        {% else %}
+          <p>Noch keine Freigabe angefragt.</p>
+        {% endif %}
+      </div>
+      <div class="action-row">
+        <button class="primary-btn" id="approveBtn" type="button">Freigeben</button>
+        <button class="danger-btn" id="denyBtn" type="button">Ablehnen</button>
+      </div>
+    </section>
+
+    <section class="detail-card">
+      <h2>Antworten</h2>
+      <div class="answer-list" id="answerList">
+        {% for answer in student.answers %}
+          <article>
+            <strong>{{ answer.label }}</strong>
+            <p>{{ answer.value }}</p>
+            <small>{{ answer.updated_at }}</small>
+          </article>
+        {% else %}
+          <p>Noch keine Antworten gespeichert.</p>
+        {% endfor %}
+      </div>
+    </section>
+
+    <section class="detail-card chat-log-card">
+      <h2>Chatverlauf</h2>
+      <div class="chat-log" id="chatLog">
+        {% for msg in student.chat %}
+          <article class="{{ msg.role }}">
+            <strong>{{ 'Essam' if msg.role == 'essam' else 'Schüler' }}</strong>
+            <p>{{ msg.message }}</p>
+            <small>{{ msg.created_at }}</small>
+          </article>
+        {% else %}
+          <p>Noch keine Chatnachrichten.</p>
+        {% endfor %}
+      </div>
+    </section>
+  </main>
+
+  <script>
+    window.LEHRER_TOKEN = {{ action_token|tojson }};
+    window.STUDENT_ID = {{ student.id|tojson }};
+    window.REQUIRED_COUNT = {{ required_count }};
+  </script>
+  <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+  <script src="{{ url_for('static', filename='js/detail.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zeitreise ins alte Ägypten - Login</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}">
+</head>
+<body class="login-page">
+  <main class="login-shell">
+    <section class="login-card">
+      <div class="login-hero">
+        <h1>Zeitreise ins alte Ägypten</h1>
+        <p>Arbeite mit einem Pseudonym und sprich mit Essam erst nach der Vorbereitung.</p>
+      </div>
+
+      {% if error %}
+        <div class="alert error">{{ error }}</div>
+      {% endif %}
+
+      <form method="post" class="login-form">
+        <label>
+          Pseudonym
+          <input name="pseudonym" autocomplete="off" required placeholder="z. B. Nilforscher12">
+        </label>
+        <label>
+          Klasse / Kurs
+          <input name="klasse" autocomplete="off" required placeholder="z. B. 7b">
+        </label>
+
+        <div class="privacy-box">
+          <h2>Datenschutz- und KI-Hinweis</h2>
+          <p>Nutze nur ein Pseudonym. Deine Lehrkraft kann deine Antworten, deinen Fortschritt, Freigaben und Chatverläufe sehen. Gib keine echten Namen und keine sensiblen Daten ein.</p>
+          <details>
+            <summary>Langfassung anzeigen</summary>
+            <p>Diese Unterrichts-App speichert deine Eingaben, Zeitpunkte, den Bearbeitungsstand und KI-Chats lokal auf dem Schul-/Projektserver, damit deine Lehrkraft den Lernprozess begleiten kann. Die Daten werden nicht für Werbung verwendet.</p>
+            <p>Der Chat nutzt generative KI. Antworten können Fehler enthalten und ersetzen keine Bewertung durch die Lehrkraft. Schreibe keine privaten, gesundheitlichen oder sonst sensiblen Informationen in die Felder.</p>
+            <p>Die Lehrkraft kann die Unterrichtsdaten im Dashboard löschen. Bei Fragen zu Auskunft, Berichtigung oder Löschung wende dich an deine Lehrkraft oder die zuständige Datenschutzstelle der Schule. Dieser Text ist eine schulische Transparenzvorlage und keine Rechtsberatung.</p>
+          </details>
+          <label class="checkbox-row">
+            <input type="checkbox" name="datenschutz" required>
+            Ich habe den Datenschutz- und KI-Hinweis gelesen.
+          </label>
+        </div>
+
+        <button class="primary-btn" type="submit">Zeitreise starten</button>
+      </form>
+
+      <a class="teacher-link" href="{{ url_for('lehrer_login') }}">Lehrerbereich</a>
+    </section>
+  </main>
+</body>
+</html>

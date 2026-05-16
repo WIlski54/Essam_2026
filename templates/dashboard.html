@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Essam Dashboard</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}">
+</head>
+<body class="teacher-page">
+  <header class="teacher-header">
+    <div>
+      <h1>Essam Lehrer-Dashboard</h1>
+      <p>Antworten, Chatfreigaben und Interviewverläufe live verfolgen</p>
+    </div>
+    <nav>
+      <a href="{{ url_for('lehrer_logout') }}">Logout</a>
+    </nav>
+  </header>
+
+  <main class="teacher-layout">
+    <section class="teacher-stats">
+      <article>
+        <span>Schüler</span>
+        <strong id="studentCount">{{ students|length }}</strong>
+      </article>
+      <article>
+        <span>Token heute</span>
+        <strong id="tokenCount">{{ token_today }} / {{ token_limit }}</strong>
+      </article>
+      <button class="danger-btn" id="resetBtn" type="button">Unterrichtsdaten löschen</button>
+    </section>
+
+    <section class="teacher-table-wrap">
+      <table class="teacher-table">
+        <thead>
+          <tr>
+            <th>Pseudonym</th>
+            <th>Klasse</th>
+            <th>Pflichtfragen</th>
+            <th>Chat</th>
+            <th>Letzte Aktivität</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody id="studentRows">
+          {% for s in students %}
+            <tr data-student-id="{{ s.id }}">
+              <td>{{ s.pseudonym }}</td>
+              <td>{{ s.klasse }}</td>
+              <td>{{ s.required_done }}/{{ required_count }}</td>
+              <td><span class="status-pill {{ s.chat_status }}">{{ s.chat_status }}</span></td>
+              <td>{{ s.last_active }}</td>
+              <td><a class="small-btn" href="{{ url_for('schueler_detail', sid=s.id) }}">Öffnen</a></td>
+            </tr>
+          {% else %}
+            <tr class="empty-row"><td colspan="6">Noch keine Schüler angemeldet.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </section>
+  </main>
+
+  <script>
+    window.LEHRER_TOKEN = {{ action_token|tojson }};
+    window.REQUIRED_COUNT = {{ required_count }};
+  </script>
+  <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+  <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+</body>
+</html>

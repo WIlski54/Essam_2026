@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <title>Zeitreise: Gespräch mit Essam</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}">
+</head>
+<body class="student-page">
+  <div class="scroll-indicator"><div class="scroll-progress" id="scrollProgress"></div></div>
+  <div class="bg-decoration">
+    <div class="hieroglyph">𓀀</div>
+    <div class="hieroglyph">𓁹</div>
+    <div class="hieroglyph">𓂀</div>
+    <div class="hieroglyph">𓊪</div>
+  </div>
+
+  <div class="student-topbar">
+    <div>
+      <strong>{{ student.pseudonym }}</strong>
+      <span>{{ student.klasse }}</span>
+    </div>
+    <a href="{{ url_for('logout') }}">Abmelden</a>
+  </div>
+
+  <div class="container">
+    <div class="hero">
+      <h1>Zeitreise ins alte Ägypten</h1>
+      <p>
+        Reise über 4.500 Jahre zurück und führe ein faszinierendes Gespräch mit Essam,
+        einem erfahrenen Vorarbeiter beim Bau der großen Pyramide von Gizeh zur Zeit des Pharaos Cheops.
+        Entdecke, wie das Leben und Arbeiten in einer der bedeutendsten Epochen der Menschheitsgeschichte wirklich war!
+      </p>
+    </div>
+
+    <nav class="tabbar" aria-label="Arbeitsbereiche">
+      <button class="tab-btn active" data-tab="worksheet"><i class="fas fa-scroll"></i> Arbeitsblatt</button>
+      <button class="tab-btn" data-tab="chat"><i class="fas fa-comments"></i> Gespräch</button>
+    </nav>
+
+    <section class="progress-panel">
+      <div>
+        <strong>Vorbereitung</strong>
+        <span id="progressText">{{ required_done }}/{{ required_count }} Pflichtfragen ausgefüllt</span>
+      </div>
+      <div class="progress-track"><div id="progressFill" style="width: {{ (required_done / required_count * 100)|round(0) }}%"></div></div>
+    </section>
+
+    <main id="tab-worksheet" class="tab-panel active">
+      <div class="section">
+        <h2><i class="fas fa-rocket"></i> Starte deine Zeitreise</h2>
+        <div class="character-profile">
+          <div class="character-avatar">
+            <img src="{{ url_for('static', filename='Vorarbeiter.png') }}" alt="Essam ibn Kheti">
+          </div>
+          <div class="character-info">
+            <h3>Essam ibn Kheti</h3>
+            <p>Erfahrener Vorarbeiter bei der Pyramide von Gizeh. Verantwortlich für das Koordinieren der Steinmetze und Arbeiter. Lebt mit seiner Familie in einem Arbeiterdorf nahe der Baustelle.</p>
+          </div>
+        </div>
+        <p class="intro-copy">Bereite zuerst deine Fragen vor. Danach kannst du im Gespräch-Reiter eine Freigabe anfragen.</p>
+        <button id="jumpChatBtn" class="chat-btn" type="button">
+          <i class="fas fa-comments"></i>
+          Gespräch mit Essam starten
+        </button>
+        <div class="hint">
+          <strong>Hinweis:</strong> Du kannst deine Fragen im Arbeitsblatt unten vorformulieren und später direkt im Chat stellen. Sprich mit Essam so, als wärst du ein Zeitgenosse - vermeide moderne Begriffe wie "Technologie" oder "Computer"!
+        </div>
+      </div>
+
+      <div class="section">
+        <h2><i class="fas fa-question-circle"></i> Bereite deine Fragen vor</h2>
+        <p>Formuliere 4-5 durchdachte Fragen, die dir helfen, Essams Welt zu verstehen:</p>
+        <div class="question-grid">
+          <div class="question-card">
+            <div class="form-group">
+              <label>🌅 Frage zum Tagesablauf:</label>
+              <input data-field="q_day" data-required="true" type="text" class="form-control" placeholder="Deine Frage hier eingeben..." value="{{ answers.get('q_day', '') }}">
+            </div>
+          </div>
+          <div class="question-card">
+            <div class="form-group">
+              <label>🏠 Frage zum Familienleben:</label>
+              <input data-field="q_family" data-required="true" type="text" class="form-control" placeholder="Deine Frage hier eingeben..." value="{{ answers.get('q_family', '') }}">
+            </div>
+          </div>
+          <div class="question-card">
+            <div class="form-group">
+              <label>🔨 Frage zu Werkzeugen:</label>
+              <input data-field="q_tools" data-required="true" type="text" class="form-control" placeholder="Deine Frage hier eingeben..." value="{{ answers.get('q_tools', '') }}">
+            </div>
+          </div>
+          <div class="question-card">
+            <div class="form-group">
+              <label>🥘 Frage zum Essen:</label>
+              <input data-field="q_food" data-required="true" type="text" class="form-control" placeholder="Deine Frage hier eingeben..." value="{{ answers.get('q_food', '') }}">
+            </div>
+          </div>
+        </div>
+        <div class="form-group own-question">
+          <label>💭 Deine eigene Frage:</label>
+          <input data-field="q_own" data-required="true" type="text" class="form-control" placeholder="Deine Frage hier eingeben..." value="{{ answers.get('q_own', '') }}">
+        </div>
+      </div>
+
+      <div class="section">
+        <h2><i class="fas fa-scroll"></i> Dokumentiere Essams Antworten</h2>
+        <div class="form-group">
+          <label>Wichtige Erkenntnisse aus dem Gespräch:</label>
+          <textarea data-field="insights" class="form-control" placeholder="Notiere hier die faszinierendsten Antworten von Essam. Was hat dich überrascht? Welche Details über das Leben im alten Ägypten waren besonders interessant?">{{ answers.get('insights', '') }}</textarea>
+        </div>
+        <div class="hint">
+          <strong>Tipp:</strong> Mache Screenshots der interessantesten Antworten und achte darauf, wie authentisch und lebendig Essam seine Welt beschreibt!
+        </div>
+      </div>
+
+      <div class="section">
+        <h2><i class="fas fa-lightbulb"></i> Reflexion & Analyse</h2>
+        <div class="reflection-layout">
+          <div>
+            <div class="form-group">
+              <label>Was hat dich am meisten überrascht?</label>
+              <textarea data-field="surprised" class="form-control" placeholder="Welche Aspekte des Lebens im alten Ägypten waren anders als erwartet? Was möchtest du noch vertiefen?">{{ answers.get('surprised', '') }}</textarea>
+            </div>
+            <div class="form-group">
+              <label>Kritische Betrachtung:</label>
+              <textarea data-field="critical" class="form-control" placeholder="Wie glaubwürdig wirkten Essams Antworten? Gibt es Themen, die du gerne noch weiter erforschen möchtest?">{{ answers.get('critical', '') }}</textarea>
+            </div>
+          </div>
+          <figure class="cheops-card">
+            <img src="{{ url_for('static', filename='Cheops.png') }}" alt="Pharao Cheops">
+            <figcaption>Pharao Cheops<br><span>Auftraggeber der großen Pyramide</span></figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <div class="section">
+        <h2><i class="fas fa-magic"></i> Deine eigene Zeitreise (Optional)</h2>
+        <div class="form-group">
+          <label>Stell dir vor, du lebst selbst im alten Ägypten:</label>
+          <textarea data-field="time_travel" class="form-control" placeholder="Wie würde dein Alltag aussehen? Als was würdest du arbeiten? Welche Herausforderungen würdest du meistern müssen?">{{ answers.get('time_travel', '') }}</textarea>
+        </div>
+        <div class="form-group">
+          <label>Deine Fragen an die Vergangenheit:</label>
+          <textarea data-field="further_questions" class="form-control" placeholder="Wenn du einen echten Ägypter aus dieser Zeit treffen könntest - welche Fragen würdest du stellen, die Essam vielleicht nicht beantworten konnte?">{{ answers.get('further_questions', '') }}</textarea>
+        </div>
+      </div>
+    </main>
+
+    <main id="tab-chat" class="tab-panel">
+      <section class="chat-gate" id="chatGate">
+        <strong id="gateTitle">Gespräch noch gesperrt</strong>
+        <span id="gateText">Fülle zuerst alle fünf vorbereitenden Fragen aus.</span>
+        <button id="requestChatBtn" class="chat-btn" type="button"><i class="fas fa-hand-paper"></i> Freigabe anfragen</button>
+      </section>
+
+      <section class="interview-stage" id="interviewStage" aria-label="Gespräch mit Essam">
+        <img src="{{ url_for('static', filename='essam1.png') }}" alt="Essam, ein Vorarbeiter im alten Ägypten" class="character-sprite" id="essam-sprite">
+        <div class="speech-bubble sichtbar" id="speech-bubble"></div>
+        <div class="chat-input-container">
+          <input type="text" id="chat-input" placeholder="Stelle hier deine Frage an Essam...">
+          <button id="sendChatBtn" type="button" title="Senden"><i class="fas fa-paper-plane"></i></button>
+        </div>
+        <audio src="{{ url_for('static', filename='soundscape.mp3') }}" autoplay loop class="hidden-audio"></audio>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    window.ESSAM_STATE = {
+      requiredCount: {{ required_count }},
+      requiredDone: {{ required_done }},
+      studentToken: {{ student.access_token|tojson }},
+      chatStatus: {{ student.chat_status|tojson }},
+      chatEnded: {{ (student.chat_ended == 1)|tojson }},
+      chatTokensUsed: {{ student.chat_token_used }},
+      chatTokenLimit: {{ token_limit }}
+    };
+  </script>
+  <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+  <script src="{{ url_for('static', filename='js/student.js') }}"></script>
+</body>
+</html>
